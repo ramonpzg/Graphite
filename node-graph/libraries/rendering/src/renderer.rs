@@ -424,6 +424,10 @@ impl Render for Artboard {
 					attributes.push("transform", matrix);
 				}
 
+				// Add a black border to every vector shape
+				attributes.push("stroke", "black");
+				attributes.push("stroke-width", "1");
+
 				if self.clip {
 					let id = format!("artboard-{}", generate_uuid());
 					let selector = format!("url(#{id})");

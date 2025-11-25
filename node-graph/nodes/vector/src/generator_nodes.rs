@@ -314,6 +314,20 @@ fn grid<T: GridSpacing>(
 	Table::new_from_element(vector)
 }
 
+/// Generates a pentagon shape.
+#[node_macro::node(category("Vector: Shape"))]
+fn pentagon(
+	_: impl Ctx,
+	_primary: (),
+	#[unit(" px")]
+	#[default(50)]
+	radius: f64,
+) -> Table<Vector> {
+	let points = 5;
+	let radius: f64 = radius * 2.;
+	Table::new_from_element(Vector::from_subpath(subpath::Subpath::new_regular_polygon(DVec2::splat(-radius), points, radius)))
+}
+
 #[cfg(test)]
 mod tests {
 	use super::*;

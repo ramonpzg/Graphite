@@ -11,6 +11,11 @@ impl Editor {
 	/// Construct the editor.
 	/// Remember to provide a random seed with `editor::set_uuid_seed(seed)` before any editors can be used.
 	pub fn new() -> Self {
+		// Create a new starfield and render it to the console
+		let starfield = crate::art::Starfield::new(100);
+		starfield.render();
+
+		println!("Hello from the depths of Graphite!");
 		Self { dispatcher: Dispatcher::new() }
 	}
 

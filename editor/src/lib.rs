@@ -8,6 +8,7 @@ mod generate_ts_types;
 extern crate log;
 
 pub mod application;
+pub mod art;
 pub mod consts;
 pub mod dispatcher;
 pub mod messages;

@@ -376,6 +376,14 @@ impl Color {
 		Some(color)
 	}
 
+	pub fn from_rgbaf32_result(red: f32, green: f32, blue: f32, alpha: f32) -> Result<Color, &'static str> {
+		if alpha > 1. || [red, green, blue, alpha].iter().any(|c| c.is_sign_negative() || !c.is_finite()) {
+			return Err("Invalid color component");
+		}
+		let color = Color { red, green, blue, alpha };
+		Ok(color)
+	}
+
 	/// Return an opaque `Color` from given `f32` RGB channels.
 	#[inline(always)]
 	pub const fn from_rgbf32_unchecked(red: f32, green: f32, blue: f32) -> Color {
@@ -1130,5 +1138,16 @@ mod tests {
 			assert!((col.b() - result.b()) < f32::EPSILON * 100.);
 			assert!((col.a() - result.a()) < f32::EPSILON * 100.);
 		}
+	}
+
+	#[test]
+	fn test_from_rgbaf32_result() {
+		// Test a valid color
+		let valid_color = Color::from_rgbaf32_result(0.1, 0.2, 0.3, 0.4);
+		assert!(valid_color.is_ok());
+
+		// Test an invalid color (negative alpha)
+		let invalid_color = Color::from_rgbaf32_result(0.1, 0.2, 0.3, -0.4);
+		assert!(invalid_color.is_err());
 	}
 }
